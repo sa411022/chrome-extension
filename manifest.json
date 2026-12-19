@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "description": "",
   "permissions": ["tabs"],
-  "background": { "service_worker": "startup.js" }
+  "background": { "service_worker": "startup.js" },
   "content_scripts": [{
     "matches": ["https://www.cwa.gov.tw/*"],
     "js": ["cwa.js"],
