@@ -9,7 +9,11 @@ const STARTUP_URLS = [
   'https://www.flickr.com/',
 ];
 
+const isChromeOS = chrome.runtime.getPlatformInfo()
+  .then(({ os }) => os === 'cros');
+
 chrome.windows.onCreated.addListener(async (win) => {
+  if (!(await isChromeOS)) return;
   if (win.type !== 'normal' || win.incognito) return;
   const normals = (await chrome.windows.getAll({ windowTypes: ['normal'] }))
     .filter(w => !w.incognito);
